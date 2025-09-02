@@ -1,0 +1,35 @@
+# =========================================================================
+# Gitignore for the HUDdson Project
+#
+# Author: Peter Pepper aka Nibunnoichi
+#
+# Based on rules found here: https://github.com/github/gitignore
+# and adapted by myself with some IntyBASIC and AS1600 specific rules
+# =========================================================================
+
+
+# =========================================================================
+# Ignore IntyBASIC and AS1600 build files
+# =========================================================================
+*.asm
+*.bin
+*.cfg
+*.lst
+*.sma*
+*.sym
+
+
+# =========================================================================
+# Ignore Visual Studio Code files
+# Taken from the above mentione repository
+# =========================================================================
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+!*.code-workspace
+
+# Built Visual Studio Code Extensions
+*.vsix
