@@ -52,7 +52,7 @@ echo "Tagging release..."
 git tag "v$VERSION"
 
 echo "Pushing changes to remote..."
-git push origin main
+git push origin master
 git push origin "v$VERSION"
 
 echo "✅ Release v$VERSION completed!"
