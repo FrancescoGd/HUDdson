@@ -34,8 +34,8 @@ fi
 
 # 2. Update version in HUDdson.bas
 echo "Updating version in HUDdson.bas..."
-sed -i.bak -E "s/^(REM[[:space:]]+Version[[:space:]]+:).*$/\1 $VERSION/" HUDdson.bas
-rm -f HUDdson.bas.bak
+sed -i.bak -E "s/^(REM[[:space:]]+Version[[:space:]]+:).*$/\1 $VERSION/" src/HUDdson.bas
+rm -f src/HUDdson.bas.bak
 
 # 3. Generate changelog
 OUTPUT_FILE="CHANGELOG.md"
@@ -44,7 +44,7 @@ git cliff --tag "v$VERSION" --output "$OUTPUT_FILE"
 
 # 4. Commit release
 echo "Creating release commit..."
-git add HUDdson.bas "$OUTPUT_FILE"
+git add src/HUDdson.bas "$OUTPUT_FILE"
 git commit -m "chore(release): v$VERSION"
 
 # 5. Tag and push

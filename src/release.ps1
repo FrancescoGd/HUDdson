@@ -29,8 +29,8 @@ if (-not (Get-Command git-cliff -ErrorAction SilentlyContinue)) {
 
 # 2. Update version in HUDdson.bas
 Write-Host "Updating version in HUDdson.bas..."
-(Get-Content HUDdson.bas) -replace '^(REM\s+Version\s+:).*$', "`$1 $Version" |
-    Set-Content HUDdson.bas
+(Get-Content src/HUDdson.bas) -replace '^(REM\s+Version\s+:).*$', "`$1 $Version" |
+    Set-Content src/HUDdson.bas
 
 # 3. Generate changelog
 $outputFile = "CHANGELOG.md"
@@ -44,7 +44,7 @@ if (-not (Test-Path $outputFile)) {
 
 # 4. Commit release
 Write-Host "Creating release commit..."
-git add HUDdson.bas $outputFile
+git add src/HUDdson.bas $outputFile
 git commit -m "chore(release): v$Version"
 
 # 5. Tag and push
