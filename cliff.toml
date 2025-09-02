@@ -1,0 +1,47 @@
+# cliff.toml - minimal configuration with formatted date + GitHub links (Windows-safe)
+
+[changelog]
+header = '''
+# Changelog
+'''
+
+body = '''
+{% if version %}\
+## [{{ version }}]({{ repository }}/releases/tag/{{ version }}) - {{ timestamp | date(format="%Y-%m-%d") }}
+{% else %}\
+## [Unreleased]
+{% endif %}
+
+{% if sections %}
+{% for section in sections %}
+### {{ section.group }}
+{% for commit in section.commits %}
+- {{ commit.message | trim }} ([{{ commit.id | truncate(length=7, end="") }}]({{ repository }}/commit/{{ commit.id }}))
+{% endfor %}
+{% endfor %}
+{% endif %}
+'''
+
+footer = '''
+'''
+
+# Sort commits by oldest first
+sort = "oldest"
+
+[git]
+# URL del repository per i link automatici
+repository = "https://github.com/FrancescoGd/HUDdson"
+
+# Group by Conventional Commits
+commit_parsers = [
+    { message = "^feat", group = "✨ Features" },
+    { message = "^fix", group = "🐛 Bug Fixes" },
+    { message = "^docs", group = "📚 Documentation" },
+    { message = "^chore", group = "⚙️ Miscellaneous Tasks" },
+    { message = "^refactor", group = "♻️ Refactoring" },
+    { message = "^test", group = "🧪 Tests" },
+    { message = "^ci", group = "🔧 CI" }
+]
+
+# Ignore merge commits
+filter_commits = true
