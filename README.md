@@ -5,6 +5,7 @@
 [![Latest Release](https://img.shields.io/github/v/release/FrancescoGd/HUDdson?color=%238a2be2&label=Release&logo=starship&logoColor=white)](https://github.com/FrancescoGd/HUDdson/releases)
 
 HUDdson is a lightweight and reusable HUD (Heads-Up Display) library for IntyBASIC games.
+
 **Source code:** [github.com/FrancescoGd/HUDdson](https://github.com/FrancescoGd/HUDdson)
 
 It provides simple procedures to display score, level, and other game information on screen.
@@ -43,6 +44,7 @@ For the full legal text, see the [LICENSE](LICENSE) file or read it on the [GNU 
 ## Release Scripts
 
 This project includes helper scripts to automate changelog generation and tagging.
+
 **Prerequisites:** [git-cliff](https://github.com/orhun/git-cliff) must be installed.
 
 - **PowerShell:**
