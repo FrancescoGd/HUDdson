@@ -35,7 +35,7 @@ git cliff --tag "v$Version"
 Write-Host "`n--- Would run: git add src/HUDdson.bas CHANGELOG.md ---"
 Write-Host "Would commit with message: chore(release): v$Version"
 Write-Host "Would tag: v$Version"
-Write-Host "Would push to: origin main and origin v$Version"
+Write-Host "Would push to: origin master and origin v$Version"
 
 Write-Host "`n=== DRY RUN complete ===" -ForegroundColor Green
 

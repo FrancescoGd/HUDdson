@@ -52,7 +52,7 @@ Write-Host "Tagging release..."
 git tag "v$Version"
 
 Write-Host "Pushing changes to remote..."
-git push origin main
+git push origin master
 git push origin "v$Version"
 
 Write-Host "✅ Release v$Version completed!" -ForegroundColor Green
