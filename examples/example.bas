@@ -8,8 +8,8 @@ REM intybasic_prologue.asm distributed with IntyBASIC.
 REM =========================================================================
 
 REM Some initial values...
-HUD_SCORE = 222
-HUD_LEVEL = 11
+HudScore = 222
+HudLevel = 11
 
 REM Initialize the library...
 GOSUB HudInit
@@ -23,8 +23,8 @@ LOOP WHILE k = 12
 
 REM Simulate score and level update
 REM NOTE: I decrease the values to verify that the HUD row is correctly cleared
-HUD_SCORE = 15
-HUD_LEVEL = 2
+HudScore = 15
+HudLevel = 2
 
 REM Update the HUD display...
 GOSUB HudUpdate

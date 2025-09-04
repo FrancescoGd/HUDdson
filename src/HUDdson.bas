@@ -48,7 +48,7 @@ REM Print SCORE label and score value
 REM =========================================================================
 HudPrintScore: PROCEDURE
     PRINT AT HudHelperXY(HudLeftMargin, HudRow), "SCORE:"
-    PRINT AT HudHelperXY(HudScoreColumn, HudRow), <>HUD_SCORE
+    PRINT AT HudHelperXY(HudScoreColumn, HudRow), <>HudScore
 END
 
 
@@ -57,7 +57,7 @@ REM Print LVL label and level value
 REM =========================================================================
 HudPrintLevel: PROCEDURE
     PRINT AT HudHelperXY(HudLevelColumn, HudRow), "LVL:"
-    PRINT AT HudHelperXY(HudLevelColumn + 4, HudRow), <>HUD_LEVEL
+    PRINT AT HudHelperXY(HudLevelColumn + 4, HudRow), <>HudLevel
 END
 
 
