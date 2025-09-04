@@ -11,16 +11,16 @@ include "HUDdson.bas"
 Call `HudInit` at the start of your game to set up the HUD. This also sets some global variables.
 
 ## Updating the HUD
-Whenever the _score_ or _level_ changes, update the variables `HUD_SCORE` and/or `HUD_LEVEL` and call `HudUpdate`.
+Whenever the _score_ or _level_ changes, update the variables `HudScore` and/or `HudLevel` and call `HudUpdate`.
 
 ## Customization
 You can change the positions of labels and values by modifying the following variables after calling `HudInit` to override the default values.
 
 This might lead to unwanted behaviour though, as it is not very well supported yet (I'm working on it).
-- `HudRow`
-- `HUD_LM`
-- `HUD_SCOL`
-- `HUD_LCOL`
+- `HudRow           # HUD row - Default: 0`
+- `HudLeftMargin    # Column start for "SCORE:" - Default: 0`
+- `HudScoreColumn   # Column start for score value - Default: 6`
+- `HudLevelColumn   # Column start for "LVL:" - Default: 13`
 
 ## Examples
 In the `examples` directory you can find a very simple `example.bas`

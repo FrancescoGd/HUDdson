@@ -27,7 +27,7 @@ It provides simple procedures to display score, level, and other game informatio
 Include `src/HUDdson.bas` in your IntyBASIC project and call `HudInit` at game start.
 Update the HUD by calling `HudUpdate` whenever score or level changes.
 
-For more details, see the [Usage Guide](docs/usage.md) and the [Example Project](examples/example_game.bas).
+For more details, see the [Usage Guide](docs/usage.md) and the [Example Project](examples/example.bas).
 
 ## License
 
