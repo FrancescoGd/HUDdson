@@ -1,47 +1,55 @@
-# cliff.toml - minimal configuration with formatted date + GitHub links (Windows-safe)
-
 [changelog]
 header = '''
 # Changelog
-'''
 
-body = '''
-{% if version %}\
-## [{{ version }}]({{ repository }}/releases/tag/{{ version }}) - {{ timestamp | date(format="%Y-%m-%d") }}
-{% else %}\
-## [Unreleased]
-{% endif %}
+All notable changes to this project will be documented in this file.
 
-{% if sections %}
-{% for section in sections %}
-### {{ section.group }}
-{% for commit in section.commits %}
-- {{ commit.message | trim }} ([{{ commit.id | truncate(length=7, end="") }}]({{ repository }}/commit/{{ commit.id }}))
-{% endfor %}
-{% endfor %}
-{% endif %}
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 '''
 
 footer = '''
+---
+
+Supported commit types:
+- `feat`: New features
+- `fix`: Bug fixes
+- `docs`: Documentation changes
+- `style`: Code style updates (formatting, whitespace, etc.)
+- `refactor`: Code refactoring without functional changes
+- `test`: Adding or updating tests
+- `chore`: Maintenance tasks
+
+Generated automatically with [git-cliff](https://github.com/orhun/git-cliff)
 '''
 
-# Sort commits by oldest first
-sort = "oldest"
-
 [git]
-# URL del repository per i link automatici
-repository = "https://github.com/FrancescoGd/HUDdson"
+conventional_commits = true
+filter_commits = false
+sort_commits = "newest"
 
-# Group by Conventional Commits
-commit_parsers = [
-    { message = "^feat", group = "✨ Features" },
-    { message = "^fix", group = "🐛 Bug Fixes" },
-    { message = "^docs", group = "📚 Documentation" },
-    { message = "^chore", group = "⚙️ Miscellaneous Tasks" },
-    { message = "^refactor", group = "♻️ Refactoring" },
-    { message = "^test", group = "🧪 Tests" },
-    { message = "^ci", group = "🔧 CI" }
-]
+[git.tag]
+order = "desc"
 
-# Ignore merge commits
-filter_commits = true
+[commit_parsers]
+"*" = { pattern = "^(?P<type>\\w+)(\\((?P<scope>.*)\\))?: (?P<subject>.*)", body = true }
+
+[commit_types]
+"feat" = { name = "Features", section = "✨ Features" }
+"fix" = { name = "Bug Fixes", section = "🐛 Bug Fixes" }
+"docs" = { name = "Documentation", section = "📝 Documentation" }
+"style" = { name = "Style", section = "💄 Style" }
+"refactor" = { name = "Refactoring", section = "🔨 Refactoring" }
+"test" = { name = "Tests", section = "✅ Tests" }
+"chore" = { name = "Chores", section = "🔧 Chores" }
+"*" = { name = "Other", section = "📦 Miscellaneous" }
+
+[template]
+tag = '''
+## [{{ tag.name }}]({{ tag.url }}) - {{ tag.date }}
+{{ tag.body }}
+'''
+
+commit = '''
+- {{ commit.message }} ({{ commit.author.name }})
+'''
