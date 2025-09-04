@@ -1,6 +1,49 @@
 # Changelog
-\
-## [v1.0.0](H:/Progetti/HUDdson/releases/tag/v1.0.0) - 2025-09-02
 
+All notable changes to this project will be documented in this file.
 
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
+## [unreleased]
 
+### 📚 Documentation
+
+- Align documentation with recent changes
+
+### 🎨 Styling
+
+- *(naming)* Switch all identifiers to PascalCase
+
+### ⚙️ Miscellaneous Tasks
+
+- *(release-scripts)* Update release scripts and cliff.toml
+- *(release)* Fix push target to use 'master' branch instead of 'main' to align with an already existing repo
+## [1.0.0] - 2025-09-02
+
+### 🐛 Bug Fixes
+
+- Fixed erroneous placement of the PowerShell script in the wrong folder
+- *(release)* Use correct src/HUDdson.bas path in release scripts
+
+### 📚 Documentation
+
+- *(readme)* Correct minor typos and formatting
+
+### ⚙️ Miscellaneous Tasks
+
+- *(release)* V1.0.0
+- Add minimal cliff.toml with formatted date and clickable links
+- *(release-dry)* Add/update micro test script for release process simulation
+- Initial commit of genericized code extracted from another project of mine
+---
+
+Supported commit types:
+- `feat`: New features
+- `fix`: Bug fixes
+- `docs`: Documentation changes
+- `style`: Code style updates (formatting, whitespace, etc.)
+- `refactor`: Code refactoring without functional changes
+- `test`: Adding or updating tests
+- `chore`: Maintenance tasks
+
+Generated automatically with [git-cliff](https://github.com/orhun/git-cliff)
