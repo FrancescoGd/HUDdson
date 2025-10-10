@@ -17,6 +17,7 @@ Whenever the _score_ or _level_ changes, update the variables `HudScore` and/or 
 You can change the positions of labels and values by modifying the following variables after calling `HudInit` to override the default values.
 
 This might lead to unwanted behaviour though, as it is not very well supported yet (I'm working on it).
+- `HudColor         # HUD colour for Score and Lavel - Default: White`
 - `HudRow           # HUD row - Default: 0`
 - `HudLeftMargin    # Column start for "SCORE:" - Default: 0`
 - `HudScoreColumn   # Column start for score value - Default: 6`
