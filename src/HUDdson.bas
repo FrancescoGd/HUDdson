@@ -22,6 +22,10 @@ REM =========================================================================
 REM Initialize HUD parameters
 REM =========================================================================
 HudInit: PROCEDURE
+    REM If the caller hasn't defined a custom HudColor, we use White as default
+    IF NOT HudColor THEN
+        HudColor    = $0007
+    END IF
     HudRow          = 0      ' HUD row
     HudLeftMargin   = 0      ' Column start for "SCORE:"
     HudScoreColumn  = 6      ' Column start for score value
@@ -47,8 +51,8 @@ REM =========================================================================
 REM Print SCORE label and score value
 REM =========================================================================
 HudPrintScore: PROCEDURE
-    PRINT AT HudHelperXY(HudLeftMargin, HudRow), "SCORE:"
-    PRINT AT HudHelperXY(HudScoreColumn, HudRow), <>#HudScore
+    PRINT AT HudHelperXY(HudLeftMargin, HudRow) COLOR HudColor, "SCORE:"
+    PRINT AT HudHelperXY(HudScoreColumn, HudRow) COLOR HudColor, <>#HudScore
 END
 
 
@@ -56,8 +60,8 @@ REM =========================================================================
 REM Print LVL label and level value
 REM =========================================================================
 HudPrintLevel: PROCEDURE
-    PRINT AT HudHelperXY(HudLevelColumn, HudRow), "LVL:"
-    PRINT AT HudHelperXY(HudLevelColumn + 4, HudRow), <>HudLevel
+    PRINT AT HudHelperXY(HudLevelColumn, HudRow) COLOR HudColor, "LVL:"
+    PRINT AT HudHelperXY(HudLevelColumn + 4, HudRow) COLOR HudColor, <>HudLevel
 END
 
 
