@@ -48,7 +48,7 @@ REM Print SCORE label and score value
 REM =========================================================================
 HudPrintScore: PROCEDURE
     PRINT AT HudHelperXY(HudLeftMargin, HudRow), "SCORE:"
-    PRINT AT HudHelperXY(HudScoreColumn, HudRow), <>HudScore
+    PRINT AT HudHelperXY(HudScoreColumn, HudRow), <>#HudScore
 END
 
 
