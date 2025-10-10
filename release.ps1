@@ -47,7 +47,8 @@ if (Test-Path $outputFile) {
 
 # 5. Generate changelog (all commits, newest first)
 Write-Host "Generating changelog..."
-git cliff --output $outputFile
+# git cliff --output $outputFile
+git cliff --tag v$Version --output $outputFile
 if ($LASTEXITCODE -ne 0 -or -not (Test-Path $outputFile)) {
     Write-Host "Error: changelog generation failed." -ForegroundColor Red
     exit 1

@@ -52,7 +52,8 @@ fi
 
 # 6. Generate changelog (all commits, newest first)
 echo "Generating changelog..."
-git cliff --output "$OUTPUT_FILE"
+# git cliff --output "$OUTPUT_FILE"
+git cliff --tag "v$VERSION" --output "$OUTPUT_FILE"
 
 # 6.1 Check if changelog has any commits
 if ! grep -q '^- ' "$OUTPUT_FILE"; then
