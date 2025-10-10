@@ -2,7 +2,7 @@ REM =========================================================================
 REM HUDdson.bas - Easy HUD management for IntyBASIC games
 REM https://github.com/FrancescoGd/HUDdson
 REM
-REM Version             : 1.0.1
+REM Version             : 1.0.2
 REM Author              : Peter Pepper aka Nibunnoichi
 REM Copy[left | right]  : 2025, present
 REM =========================================================================
